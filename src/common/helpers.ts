@@ -3,14 +3,14 @@ import { IFakeFillerOptions, ICustomField } from "src/types";
 
 // spell-checker:disable
 
-const DEFAULT_TELEPHONE_TEMPLATE = "+1 (XxX) XxX-XxxX";
+const DEFAULT_TELEPHONE_TEMPLATE = "09XXXXXXXXX";
 
 export const CURRENT_SETTINGS_VERSION = 1;
 
 export const DEFAULT_EMAIL_CUSTOM_FIELD: ICustomField = {
   type: "email",
   name: "Email Address",
-  match: ["email"],
+  match: ["email", "ایمیل", "پستالکترونیک", "رایانامه"],
   emailPrefix: "",
   emailUsername: "random",
   emailUsernameList: ["jack", "jill"],
@@ -50,19 +50,19 @@ const FakeFillerDefaultOptions = (): IFakeFillerOptions => {
   options.fields.push({
     type: "username",
     name: "Username",
-    match: ["userid", "username"],
+    match: ["userid", "username", "نامکاربری", "یوزرنیم"],
   });
 
   options.fields.push({
     type: "first-name",
     name: "First Name",
-    match: ["firstname"],
+    match: ["firstname", "(?:^| )نام(?: |$)"],
   });
 
   options.fields.push({
     type: "last-name",
     name: "Last Name",
-    match: ["lastname", "surname", "secondname"],
+    match: ["lastname", "surname", "secondname", "(?:^| )نامخانوادگی(?: |$)"],
   });
 
   options.fields.push(DEFAULT_EMAIL_CUSTOM_FIELD);
@@ -70,44 +70,47 @@ const FakeFillerDefaultOptions = (): IFakeFillerOptions => {
   options.fields.push({
     type: "organization",
     name: "Organization or Company Name",
-    match: ["organization", "organisation", "company"],
+    match: ["organization", "organisation", "company", "سازمان", "شرکت", "اداره", "مجموعه", "کسبوکار"],
   });
 
   options.fields.push({
     type: "full-name",
     name: "Full Name",
-    match: ["fullname", "name"],
+    match: ["fullname", "name", "(?:^| )(?:نامکامل|نامونامخانوادگی)(?: |$)"],
   });
 
   options.fields.push({
     type: "telephone",
     name: "Telephone Number",
-    match: ["phone", "fax"],
-    template: "+1 (XxX) XxX-XxxX",
+    match: ["phone", "fax", "تلفن", "موبایل", "همراه", "شمارهتماس"],
+    template: "09XXXXXXXXX",
+  });
+
+  options.fields.push({
+    type: "iran-national-id",
+    name: "Iranian National ID",
+    match: ["nationalid", "nationalcode", "mellicode", "کدملی", "شمارهملی", "شناسهملی"],
   });
 
   options.fields.push({
     type: "number",
     name: "A Random Number between 1 and 1000",
-    match: ["integer", "number", "numeric", "income", "price", "qty", "quantity"],
+    match: ["integer", "number", "numeric", "income", "price", "qty", "quantity", "عدد", "تعداد", "سن", "قیمت"],
     min: 1,
     max: 1000,
     decimalPlaces: 0,
   });
 
   options.fields.push({
-    type: "number",
-    name: "Zip Code",
-    match: ["zip"],
-    min: 10000,
-    max: 99999,
-    decimalPlaces: 0,
+    type: "persian-postal-code",
+    name: "Iranian Postal Code",
+    match: ["zip", "postalcode", "postcode", "کدپستی"],
   });
 
   options.fields.push({
     type: "number",
     name: "Day",
-    match: ["day"],
+    match: ["day", "روز"],
     min: 1,
     max: 28,
     decimalPlaces: 0,
@@ -116,7 +119,7 @@ const FakeFillerDefaultOptions = (): IFakeFillerOptions => {
   options.fields.push({
     type: "number",
     name: "Month",
-    match: ["month"],
+    match: ["month", "ماه"],
     min: 1,
     max: 12,
     decimalPlaces: 0,
@@ -125,16 +128,34 @@ const FakeFillerDefaultOptions = (): IFakeFillerOptions => {
   options.fields.push({
     type: "number",
     name: "Year",
-    match: ["year"],
+    match: ["year", "سال"],
     min: 1970,
     max: 2019,
     decimalPlaces: 0,
   });
 
   options.fields.push({
+    type: "persian-date",
+    name: "Persian Birth Date",
+    match: ["birthdate", "dateofbirth", "تاریختولد", "تولد"],
+  });
+
+  options.fields.push({
+    type: "persian-city",
+    name: "Persian City",
+    match: ["city", "شهر(?!یه)", "شهرستان"],
+  });
+
+  options.fields.push({
+    type: "persian-province",
+    name: "Persian Province",
+    match: ["state", "province", "استان(?!دار)", "ایالت"],
+  });
+
+  options.fields.push({
     type: "date",
     name: "Date",
-    match: ["date"],
+    match: ["date", "تاریخ"],
     minDate: "1970-01-01",
     max: 0,
     template: "DD-MMM-YYYY",
@@ -143,23 +164,20 @@ const FakeFillerDefaultOptions = (): IFakeFillerOptions => {
   options.fields.push({
     type: "url",
     name: "Website Address",
-    match: ["website"],
+    match: ["website", "سایت", "وبسایت", "لینک"],
   });
 
   options.fields.push({
-    type: "regex",
-    name: "Address Line 1",
-    match: ["address1", "addressline1"],
-    template:
-      // tslint:disable-next-line:max-line-length
-      "([1-9][0-9][0-9]?) (North |East |West |South |||||)(Green |White |Rocky ||||||||)(Nobel|Fabien|Hague|Oak|Second|First|Cowley|Clarendon|New|Old|Milton) (Avenue|Boulevard|Court|Drive|Extension|Freeway|Lane|Parkway|Road|Street)",
+    type: "persian-address",
+    name: "Persian Address",
+    match: ["address", "address1", "addressline1", "آدرس", "نشانی", "خیابان"],
   });
 
   options.fields.push({
     type: "regex",
     name: "P.O. Box",
-    match: ["pobox", "postbox"],
-    template: "((P\\.O\\.)|(PO)) Box [1-9][0-9]{0,4}",
+    match: ["pobox", "postbox", "صندوقپستی"],
+    template: "صندوق پستی [1-9][0-9]{0,4}",
   });
 
   return options;
@@ -265,6 +283,10 @@ const SanitizeText = (text: string): string => {
   return text.replace(/[^a-zA-Z0-9]+/g, "").toLowerCase();
 };
 
+const SanitizeTextUnicode = (text: string): string => {
+  return text.replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+};
+
 export {
   DEFAULT_TELEPHONE_TEMPLATE,
   CreateContextMenus,
@@ -275,5 +297,6 @@ export {
   GetMessage,
   MultipleLinesToArray,
   SanitizeText,
+  SanitizeTextUnicode,
   SaveFakeFillerOptions,
 };

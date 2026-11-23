@@ -163,7 +163,7 @@ class DataGenerator {
     const length = this.randomNumber(5, 20);
     const resultPhrase = this.words(length, maxLength);
 
-    return resultPhrase.replace(/[^\w\s]|_/g, "").replace(/\s+/g, " ");
+    return resultPhrase.replace(/[^\p{L}\p{N}\s]|_/gu, "").replace(/\s+/g, " ");
   }
 
   public website(): string {
@@ -239,11 +239,62 @@ class DataGenerator {
 
   public organizationName(): string {
     const partOne = this.lastName();
-    const connector = Math.random() > 0.5 ? " and " : " ";
+    const connector = Math.random() > 0.5 ? " و " : " ";
     const partTwo = this.lastName();
     const suffix = data.organizationSuffix[this.randomNumber(0, data.organizationSuffix.length - 1)];
 
     return `${partOne}${connector}${partTwo} ${suffix}`;
+  }
+
+  public iranNationalId(): string {
+    for (;;) {
+      const digits = [this.randomNumber(1, 9)];
+      for (let i = 0; i < 8; i += 1) {
+        digits.push(this.randomNumber(0, 9));
+      }
+      const remainder = digits.reduce((sum, digit, index) => sum + digit * (10 - index), 0) % 11;
+      const checkDigit = remainder < 2 ? remainder : 11 - remainder;
+      if (checkDigit < 10) {
+        return digits.join("") + checkDigit;
+      }
+    }
+  }
+
+  public persianDate(): string {
+    const date = new Date(this.randomNumber(0, Date.now()));
+    const parts = new Intl.DateTimeFormat("en-u-ca-persian", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(date);
+    const year = parts.find((part) => part.type === "year")?.value || "";
+    const month = parts.find((part) => part.type === "month")?.value || "";
+    const day = parts.find((part) => part.type === "day")?.value || "";
+    return `${year}/${month}/${day}`;
+  }
+
+  public persianCity(): string {
+    return data.cities[this.randomNumber(0, data.cities.length - 1)];
+  }
+
+  public persianProvince(): string {
+    return data.provinces[this.randomNumber(0, data.provinces.length - 1)];
+  }
+
+  public persianPostalCode(): string {
+    let result = String(this.randomNumber(1, 9));
+    for (let i = 0; i < 9; i += 1) {
+      result += this.randomNumber(0, 9);
+    }
+    return result;
+  }
+
+  public persianAddress(): string {
+    const street = data.streets[this.randomNumber(0, data.streets.length - 1)];
+    return `${this.persianProvince()}، ${this.persianCity()}، خیابان ${street}، پلاک ${this.randomNumber(
+      1,
+      999
+    )}، واحد ${this.randomNumber(1, 20)}`;
   }
 
   public color(): string {

@@ -5,7 +5,7 @@ import moment from "moment";
 import RandExp from "randexp";
 
 import DataGenerator from "src/common/data-generator";
-import { SanitizeText, DEFAULT_EMAIL_CUSTOM_FIELD } from "src/common/helpers";
+import { SanitizeText, SanitizeTextUnicode, DEFAULT_EMAIL_CUSTOM_FIELD } from "src/common/helpers";
 import { IFakeFillerOptions, ICustomField, CustomFieldTypes } from "src/types";
 
 type FillableElement = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -159,31 +159,31 @@ class ElementFiller {
     let normalizedName = "";
 
     if (this.options.fieldMatchSettings.matchName) {
-      normalizedName += ` ${SanitizeText(element.name)}`;
+      normalizedName += ` ${SanitizeTextUnicode(element.name)}`;
     }
 
     if (this.options.fieldMatchSettings.matchId) {
-      normalizedName += ` ${SanitizeText(element.id)}`;
+      normalizedName += ` ${SanitizeTextUnicode(element.id)}`;
     }
 
     if (this.options.fieldMatchSettings.matchClass) {
-      normalizedName += ` ${SanitizeText(element.className)}`;
+      normalizedName += ` ${SanitizeTextUnicode(element.className)}`;
     }
 
     if (this.options.fieldMatchSettings.matchPlaceholder) {
-      normalizedName += ` ${SanitizeText(element.getAttribute("placeholder") || "")}`;
+      normalizedName += ` ${SanitizeTextUnicode(element.getAttribute("placeholder") || "")}`;
     }
 
     if (this.options.fieldMatchSettings.matchLabel) {
       const normalizedId = cssesc(element.id);
       const labels = document.querySelectorAll(`label[for='${normalizedId}']`);
       for (let i = 0; i < labels.length; i += 1) {
-        normalizedName += ` ${SanitizeText(labels[i].innerHTML)}`;
+        normalizedName += ` ${SanitizeTextUnicode(labels[i].textContent || "")}`;
       }
     }
 
     if (this.options.fieldMatchSettings.matchAriaLabel) {
-      normalizedName += ` ${SanitizeText(element.getAttribute("aria-label") || "")}`;
+      normalizedName += ` ${SanitizeTextUnicode(element.getAttribute("aria-label") || "")}`;
     }
 
     if (this.options.fieldMatchSettings.matchAriaLabelledBy) {
@@ -191,7 +191,7 @@ class ElementFiller {
       for (let i = 0; i < labelIds.length; i += 1) {
         const labelElement = document.getElementById(labelIds[i]);
         if (labelElement) {
-          normalizedName += ` ${SanitizeText(labelElement.innerHTML || "")}`;
+          normalizedName += ` ${SanitizeTextUnicode(labelElement.textContent || "")}`;
         }
       }
     }
@@ -392,6 +392,30 @@ class ElementFiller {
         return "";
       }
 
+      case "iran-national-id": {
+        return this.generator.iranNationalId();
+      }
+
+      case "persian-date": {
+        return this.generator.persianDate();
+      }
+
+      case "persian-address": {
+        return this.generator.persianAddress();
+      }
+
+      case "persian-city": {
+        return this.generator.persianCity();
+      }
+
+      case "persian-province": {
+        return this.generator.persianProvince();
+      }
+
+      case "persian-postal-code": {
+        return this.generator.persianPostalCode();
+      }
+
       default: {
         return this.generator.phrase(this.getElementMaxLength(element));
       }
@@ -486,7 +510,17 @@ class ElementFiller {
         let min = element.min ? parseInt(element.min, 10) : 1;
         let max = element.max ? parseInt(element.max, 10) : 100;
 
-        const numberCustomField = this.findCustomField(this.getElementName(element), ["number"]);
+        const numberCustomField =
+          this.findCustomField(this.getElementName(element), ["iran-national-id", "persian-postal-code"]) ||
+          this.findCustomField(this.getElementName(element), ["number"]);
+
+        if (
+          numberCustomField &&
+          (numberCustomField.type === "iran-national-id" || numberCustomField.type === "persian-postal-code")
+        ) {
+          element.value = this.generateDummyDataForCustomField(numberCustomField, element);
+          break;
+        }
 
         if (numberCustomField) {
           min = numberCustomField.min || min;
@@ -534,6 +568,8 @@ class ElementFiller {
           "telephone",
           "regex",
           "randomized-list",
+          "iran-national-id",
+          "persian-postal-code",
         ]);
 
         if (telephoneCustomField) {
@@ -586,6 +622,7 @@ class ElementFiller {
       "alphanumeric",
       "regex",
       "randomized-list",
+      "persian-address",
     ]);
 
     element.value = this.generateDummyDataForCustomField(matchingCustomField, element);

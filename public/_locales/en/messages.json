@@ -1,12 +1,12 @@
 {
   "extensionName": {
-    "message": "Fake Filler"
+    "message": "Fake Filler FA"
   },
   "extensionName_short": {
-    "message": "Fake Filler"
+    "message": "Fake Filler FA"
   },
   "extensionDescription": {
-    "message": "A form filler that fills all inputs on a page with fake/dummy data."
+    "message": "A form filler that fills all inputs on a page with Persian fake/dummy data."
   },
   "actionTitle": {
     "message": "Fill All Inputs with Dummy Data"
@@ -343,6 +343,27 @@
   },
   "customFields_dataType_humanDataLabel": {
     "message": "Human Data"
+  },
+  "customFields_dataType_persianLabel": {
+    "message": "Persian"
+  },
+  "customFields_dataType_iranNationalId": {
+    "message": "Iranian National ID"
+  },
+  "customFields_dataType_persianDate": {
+    "message": "Persian Date (Jalali)"
+  },
+  "customFields_dataType_persianAddress": {
+    "message": "Persian Address"
+  },
+  "customFields_dataType_persianCity": {
+    "message": "Persian City"
+  },
+  "customFields_dataType_persianProvince": {
+    "message": "Persian Province"
+  },
+  "customFields_dataType_persianPostalCode": {
+    "message": "Iranian Postal Code"
   },
   "customFields_dataType_firstName": {
     "message": "First Name"

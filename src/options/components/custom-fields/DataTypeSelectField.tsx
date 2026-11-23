@@ -85,6 +85,14 @@ const DataTypeSelectField = () => {
                   <option value="date">{GetMessage("customFields_dataType_date")}</option>
                   <option value="url">{GetMessage("customFields_dataType_url")}</option>
                 </optgroup>
+                <optgroup label={GetMessage("customFields_dataType_persianLabel")}>
+                  <option value="iran-national-id">{GetMessage("customFields_dataType_iranNationalId")}</option>
+                  <option value="persian-date">{GetMessage("customFields_dataType_persianDate")}</option>
+                  <option value="persian-address">{GetMessage("customFields_dataType_persianAddress")}</option>
+                  <option value="persian-city">{GetMessage("customFields_dataType_persianCity")}</option>
+                  <option value="persian-province">{GetMessage("customFields_dataType_persianProvince")}</option>
+                  <option value="persian-postal-code">{GetMessage("customFields_dataType_persianPostalCode")}</option>
+                </optgroup>
                 <optgroup label={GetMessage("customFields_dataType_otherLabel")}>
                   <option value="text">{GetMessage("customFields_dataType_text")}</option>
                   <option value="alphanumeric">{GetMessage("customFields_dataType_alphaNumeric")}</option>
