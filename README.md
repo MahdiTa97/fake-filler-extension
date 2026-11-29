@@ -6,7 +6,7 @@ This extension allows you to fill all form inputs (textboxes, textareas, radio b
 
 This repository is an unofficial Persian fork of Fake Filler. It generates Persian names, words, organisations, addresses, cities, provinces, Iranian national IDs (checksum-valid), Jalali dates, and 10-digit postal codes. Emails and usernames stay ASCII; phone numbers use `09XXXXXXXXX`.
 
-Version `4.2.0` adds six dynamic Persian field types and a Persian group in the custom-field type picker. Existing stored options are not migrated: remove and re-add the unpacked extension to get the new default fields.
+Version `4.2.1` adds the Persian FA icon; `4.2.0` added six dynamic Persian field types and a Persian group in the custom-field type picker. Existing stored options are not migrated: remove and re-add the unpacked extension to get the new default fields.
 
 - See [PRIVACY.md](PRIVACY.md) for retained Firebase/account behaviour and the `<all_urls>` content-script scope.
 - Upstream is MIT-licensed; this fork keeps the original `LICENSE` and is not affiliated with the upstream publisher.
@@ -16,7 +16,7 @@ Version `4.2.0` adds six dynamic Persian field types and a Persian group in the 
 The ready-to-install build is attached to each GitHub release.
 
 1. Open [Releases](https://github.com/MahdiTa97/fake-filler-extension/releases).
-2. Download `fake-filler-fa-4.2.0.zip` and extract it to a permanent folder.
+2. Download `fake-filler-fa-4.2.1.zip` and extract it to a permanent folder.
 3. Open `chrome://extensions` (or `edge://extensions`).
 4. Enable **Developer mode**.
 5. Click **Load unpacked** and select the extracted folder (the one containing `manifest.json`).
