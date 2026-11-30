@@ -16,6 +16,7 @@ const webpackConfig: webpack.Configuration = {
     ],
     "build/content-script": path.join(__dirname, "src/content_script/index.ts"),
     "build/options": path.join(__dirname, "src/options/index.tsx"),
+    "build/popup": path.join(__dirname, "src/popup/index.tsx"),
   },
   module: {
     rules: [
@@ -71,6 +72,10 @@ const webpackConfig: webpack.Configuration = {
           context: "public",
           from: "**/*",
           to: path.join(__dirname, "dist/"),
+        },
+        {
+          from: path.join(__dirname, "test_pages"),
+          to: path.join(__dirname, "dist/test_pages"),
         },
       ],
     }),

@@ -422,9 +422,9 @@ class ElementFiller {
     }
   }
 
-  public fillInputElement(element: HTMLInputElement): void {
+  public fillInputElement(element: HTMLInputElement): boolean {
     if (this.shouldIgnoreElement(element)) {
-      return;
+      return false;
     }
 
     let fireEvent = true;
@@ -610,11 +610,13 @@ class ElementFiller {
     if (this.options.triggerClickEvents && fireEvent) {
       this.fireEvents(element);
     }
+
+    return true;
   }
 
-  public fillTextAreaElement(element: HTMLTextAreaElement): void {
+  public fillTextAreaElement(element: HTMLTextAreaElement): boolean {
     if (this.shouldIgnoreElement(element)) {
-      return;
+      return false;
     }
 
     const matchingCustomField = this.findCustomField(this.getElementName(element), [
@@ -630,15 +632,17 @@ class ElementFiller {
     if (this.options.triggerClickEvents) {
       this.fireEvents(element);
     }
+
+    return true;
   }
 
-  public fillSelectElement(element: HTMLSelectElement): void {
+  public fillSelectElement(element: HTMLSelectElement): boolean {
     if (this.shouldIgnoreElement(element)) {
-      return;
+      return false;
     }
 
     if (!element.options || element.options.length < 1) {
-      return;
+      return false;
     }
 
     let valueExists = false;
@@ -704,12 +708,17 @@ class ElementFiller {
     if (valueSelected && this.options.triggerClickEvents) {
       this.fireEvents(element);
     }
+
+    return valueSelected;
   }
 
-  public fillContentEditableElement(element: HTMLElement): void {
+  public fillContentEditableElement(element: HTMLElement): boolean {
     if ((element as HTMLElement).isContentEditable) {
       element.textContent = this.generator.paragraph(5, 100, this.options.defaultMaxLength);
+      return true;
     }
+
+    return false;
   }
 }
 

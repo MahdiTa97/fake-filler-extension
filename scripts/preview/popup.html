@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Popup preview</title>
+    <link rel="stylesheet" href="build/popup.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const theme = params.get("theme") || "dark";
+      const language = params.get("lang") || "fa";
+      const options = {
+        version: 1,
+        agreeTermsFields: ["agree"],
+        confirmFields: ["confirm"],
+        defaultMaxLength: 20,
+        enableContextMenu: true,
+        fieldMatchSettings: { matchLabel: true, matchName: true, matchId: true, matchPlaceholder: false, matchAriaLabel: true, matchAriaLabelledBy: true, matchClass: false },
+        fields: [],
+        ignoredFields: [],
+        ignoreFieldsWithContent: false,
+        ignoreHiddenFields: true,
+        passwordSettings: { mode: "defined", password: "Pa$$w0rd!" },
+        profiles: [
+          { name: "Checkout", urlMatch: "example\\.com", fields: [] },
+          { name: "Admin panel", urlMatch: "admin\\.example\\.com", fields: [] }
+        ],
+        triggerClickEvents: true
+      };
+      const stats = {
+        version: 1,
+        xp: 186,
+        totals: { fills: 12, fields: 146 },
+        days: {},
+        streak: { current: 3, best: 5, lastDay: null },
+        achievements: {},
+        quests: {},
+        typesUsed: {},
+        languagesUsed: ["fa"],
+        counts: { profiles: 2, customFields: 1, validUrlPatterns: 2 },
+        hours: new Array(24).fill(0),
+        dailyGoal: { enabled: false, target: 3 },
+        simpleMode: false,
+        recent: []
+      };
+      window.chrome = {
+        storage: {
+          local: {
+            get: (keys, cb) => {
+              if (keys === "uiPreferences") return cb({ uiPreferences: { theme: theme, language: language } });
+              if (keys === "fillStats") return cb({ fillStats: stats });
+              return cb({});
+            },
+            set: (items, cb) => cb && cb()
+          }
+        },
+        runtime: {
+          sendMessage: (message, cb) => {
+            if (message.type === "getOptions") { cb && cb({ options: options }); return; }
+            cb && cb({});
+          },
+          getManifest: () => ({ version: "5.0.0" }),
+          getURL: (path) => path,
+          lastError: undefined
+        },
+        i18n: { getUILanguage: () => language, getMessage: (key) => key },
+        tabs: {
+          query: (query, cb) => cb([{ id: 1, url: "https://example.com/checkout/payment" }]),
+          sendMessage: (tabId, message, cb) => {
+            if (message.type === "getFillTarget") { cb({ hasTarget: true, inForm: true }); return; }
+            if (message.type === "fillAll") { cb({ count: 37 }); return; }
+            cb({ count: 0 });
+          },
+          create: () => {}
+        },
+        action: { setBadgeText: () => {}, setBadgeBackgroundColor: () => {} }
+      };
+    </script>
+    <script src="build/popup.js"></script>
+  </body>
+</html>

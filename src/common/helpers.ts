@@ -198,37 +198,12 @@ const GetFakeFillerOptions = (): Promise<IFakeFillerOptions> => {
   return promise;
 };
 
-const CreateContextMenus = (enableContextMenu: boolean): void => {
-  chrome.contextMenus.removeAll();
-
-  if (enableContextMenu) {
-    chrome.contextMenus.create({
-      id: "fake-filler-all",
-      title: "Fill all inputs",
-      contexts: ["page", "editable"],
-    });
-
-    chrome.contextMenus.create({
-      id: "fake-filler-form",
-      title: "Fill this form",
-      contexts: ["editable"],
-    });
-
-    chrome.contextMenus.create({
-      id: "fake-filler-input",
-      title: "Fill this input",
-      contexts: ["editable"],
-    });
-  }
-};
-
 const SaveFakeFillerOptions = (options: IFakeFillerOptions): void => {
   chrome.storage.local.set({
     options,
   });
 
   chrome.runtime.sendMessage({ type: "optionsUpdated", data: options }, () => chrome.runtime.lastError);
-  CreateContextMenus(options.enableContextMenu);
 };
 
 const CsvToArray = (csvString: string): string[] => {
@@ -284,7 +259,6 @@ const SanitizeTextUnicode = (text: string): string => {
 
 export {
   DEFAULT_TELEPHONE_TEMPLATE,
-  CreateContextMenus,
   CsvToArray,
   FakeFillerDefaultOptions,
   GetFakeFillerOptions,

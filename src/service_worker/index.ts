@@ -1,24 +1,18 @@
 async function getCurrentTabId() {
-  let tab;
-	let queryOptions = { active: true, lastFocusedWindow: true };
-	// `tab` will either be a `tabs.Tab` instance or `undefined`.
-   [tab] = await chrome.tabs.query(queryOptions);
-	return tab?.id ?? -1;
+  const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  return tab && tab.id ? tab.id : -1;
 }
 
-import {
-  CreateContextMenus,
-  GetFakeFillerOptions,
-  GetMessage,
-  SaveFakeFillerOptions,
-} from "src/common/helpers";
-
+import { recordFill } from "src/common/stats";
+import { loadUiPreferences } from "src/common/preferences";
+import { GetFakeFillerOptions, GetMessage, SaveFakeFillerOptions } from "src/common/helpers";
+import { CreateContextMenus } from "src/common/context-menus";
 
 import { MessageRequest, IProfile, IFakeFillerOptions } from "src/types";
 
 function NotifyTabsOfNewOptions(options: IFakeFillerOptions) {
   chrome.tabs.query({}, (tabs: any[]) => {
-    tabs.forEach((tab: { id: any; }) => {
+    tabs.forEach((tab: { id: any }) => {
       if (tab && tab.id && tab.id !== chrome.tabs.TAB_ID_NONE) {
         chrome.tabs.sendMessage(
           tab.id,
@@ -30,13 +24,28 @@ function NotifyTabsOfNewOptions(options: IFakeFillerOptions) {
   });
 }
 
+let badgeTimer: number | null = null;
+
+function flashBadge(text: string, color = "#22c55e") {
+  chrome.action.setBadgeBackgroundColor({ color });
+  chrome.action.setBadgeText({ text });
+
+  if (badgeTimer !== null) {
+    clearTimeout(badgeTimer);
+  }
+
+  badgeTimer = (setTimeout(() => {
+    chrome.action.setBadgeText({ text: "" });
+    badgeTimer = null;
+  }, 2500) as unknown) as number;
+}
+
 function handleMessage(
   request: MessageRequest,
   sender: chrome.runtime.MessageSender,
   sendResponse: (response: any) => void
 ): boolean | null {
   switch (request.type) {
-    
     case "getOptions": {
       GetFakeFillerOptions().then((result) => {
         sendResponse({ options: result });
@@ -63,15 +72,20 @@ function handleMessage(
     case "optionsUpdated": {
       GetFakeFillerOptions().then((options) => {
         NotifyTabsOfNewOptions(options);
+        CreateContextMenus(options.enableContextMenu);
       });
+      return true;
+    }
+
+    case "flashBadge": {
+      flashBadge((request.data && request.data.text) || "", request.data && request.data.color);
       return true;
     }
 
     default:
       return null;
-    }
   }
- 
+}
 
 if (chrome.runtime.onInstalled) {
   chrome.runtime.onInstalled.addListener((details) => {
@@ -94,90 +108,65 @@ if (chrome.runtime.onInstalled) {
 chrome.runtime.onMessage.addListener(handleMessage);
 
 function fillAllInputs() {
-  window.fakeFiller && window.fakeFiller.fillAllInputs();
+  return window.fakeFiller ? window.fakeFiller.fillAllInputs() : 0;
 }
 
 function fillThisForm() {
-  window.fakeFiller.fillThisForm()
+  return window.fakeFiller ? window.fakeFiller.fillThisForm() : 0;
 }
 
 function fillThisInput() {
-  window.fakeFiller.fillThisInput()
+  return window.fakeFiller ? window.fakeFiller.fillThisInput() : 0;
 }
 
-chrome.action.onClicked.addListener(
-  async () => { await chrome.scripting.executeScript({
-    func : fillAllInputs,
-    target : {
-      allFrames : true,
-      tabId: await getCurrentTabId()
-    }
-  })
-});
+async function runFill(kind: "all" | "form" | "input") {
+  const tabId = await getCurrentTabId();
 
-GetFakeFillerOptions().then((options) => {
-  CreateContextMenus(options.enableContextMenu);
-});
-
-chrome.contextMenus.onClicked.addListener(
-  async (info) => {
-    if (info.menuItemId === "fake-filler-all") {
-      await chrome.scripting.executeScript({
-       func : fillAllInputs,
-       target : {
-         allFrames : true,
-         tabId: await getCurrentTabId()
-        },
-      });
-    }
-    if (info.menuItemId === "fake-filler-form") {
-      await chrome.scripting.executeScript({
-        func : fillThisForm,
-        target : {
-          allFrames : true,
-          tabId: await getCurrentTabId()
-                  },
-      });
-    }
-    if (info.menuItemId === "fake-filler-input") {
-      await chrome.scripting.executeScript({
-        func : fillThisInput,
-        target : {
-          allFrames : true,
-          tabId: await getCurrentTabId()          
-        },
-      });
-    }
+  if (tabId < 0) {
+    return;
   }
-);
-    
-chrome.commands.onCommand.addListener(
-  async (command: string) => {
+
+  const func = kind === "all" ? fillAllInputs : kind === "form" ? fillThisForm : fillThisInput;
+
+  try {
+    const results = await chrome.scripting.executeScript({
+      func,
+      target: { allFrames: true, tabId },
+    });
+
+    const count = results.reduce((total: number, result: any) => total + (Number(result.result) || 0), 0);
+
+    if (count > 0) {
+      const outcome = await recordFill(count);
+      flashBadge(outcome.leveledUp ? "↑" : `+${count}`);
+    }
+  } catch (error) {
+    // Restricted pages cannot be scripted.
+  }
+}
+
+chrome.contextMenus.onClicked.addListener((info) => {
+  if (info.menuItemId === "fake-filler-all") {
+    runFill("all");
+  } else if (info.menuItemId === "fake-filler-form") {
+    runFill("form");
+  } else if (info.menuItemId === "fake-filler-input") {
+    runFill("input");
+  }
+});
+
+chrome.commands.onCommand.addListener((command: string) => {
   if (command === "fill_all_inputs") {
-    await chrome.scripting.executeScript({
-      func : fillAllInputs,
-      target : {
-        allFrames : true,
-        tabId: await getCurrentTabId()          
-      },
-    });
-  }
-  if (command === "fill_this_form") {
-    await chrome.scripting.executeScript({
-      func : fillThisForm,
-      target : {
-        allFrames : true,
-        tabId: await getCurrentTabId()          
-      },
-    });
-  }
-  if (command === "fill_this_input") {
-    await chrome.scripting.executeScript({
-      func : fillThisInput,
-      target : {
-        allFrames : true,
-        tabId: await getCurrentTabId()
-      },
-    });
+    runFill("all");
+  } else if (command === "fill_this_form") {
+    runFill("form");
+  } else if (command === "fill_this_input") {
+    runFill("input");
   }
 });
+
+loadUiPreferences()
+  .then(() => GetFakeFillerOptions())
+  .then((options) => {
+    CreateContextMenus(options.enableContextMenu);
+  });

@@ -1,38 +1,125 @@
-# <img src="public/images/logo.svg" height="53" alt="Fake Filler" title="Fake Filler" />
+# Fake Filler FA
 
-This extension allows you to fill all form inputs (textboxes, textareas, radio buttons, dropdowns, etc.) with dummy data. It is a must for developers and testers who work with forms as it avoids the need for manually entering values in fields.
+> پرکنندهٔ فرم با دادهٔ فارسی واقع‌نما — آفلاین، بدون حساب، با پروفایل جداگانه برای هر سایت.
 
-## Persian fork (Fake Filler FA)
+افزونهٔ کروم برای تست فرم‌ها: نام، نام خانوادگی، کد ملی، تاریخ شمسی، آدرس، شهر، استان، کد پستی، ایمیل و شمارهٔ تلفن را با یک میان‌بر در فیلدهای فرم می‌نویسد. هیچ داده‌ای از دستگاه بیرون نمی‌رود.
 
-This repository is an unofficial Persian fork of Fake Filler. It generates Persian names, words, organisations, addresses, cities, provinces, Iranian national IDs (checksum-valid), Jalali dates, and 10-digit postal codes. Emails and usernames stay ASCII; phone numbers use `09XXXXXXXXX`.
+[دانلود آخرین نسخه](https://github.com/MahdiTa97/fake-filler-extension/releases/latest) · [صفحهٔ معرفی](https://mahdita97.github.io/fake-filler-extension/) · [حریم خصوصی](PRIVACY.md)
 
-Version `4.3.0` makes the fork fully independent; `4.2.1` added the Persian FA icon; `4.2.0` added six dynamic Persian field types and a Persian group in the custom-field type picker. Existing stored options are not migrated: remove and re-add the unpacked extension to get the new default fields.
+![نمای کلی تنظیمات](docs/assets/screenshot-overview.png)
 
-- No Firebase, account, cloud sync, telemetry, or remote endpoint is used. See [PRIVACY.md](PRIVACY.md) for the local-only behaviour and the `<all_urls>` content-script scope.
-- Upstream is MIT-licensed; this fork keeps the original `LICENSE` and is not affiliated with the upstream publisher.
+## ویژگی‌ها
 
-## Install this fork (Chrome / Edge)
+- **شش نوع دادهٔ فارسی:** کد ملی معتبر، تاریخ شمسی، کد پستی، شهر، استان و آدرس.
+- **پروفایل برای هر سایت:** هر پروفایل الگوی URL و فهرست فیلدهای خودش را دارد؛ پروفایل منطبق خودکار انتخاب می‌شود.
+- **پاپ‌آپ و میان‌بر:** انتخاب پروفایل و پرکردن همه از پاپ‌آپ، یا `Ctrl+Shift+F` برای پرکردن فوری.
+- **فیلد سفارشی نامحدود:** تطبیق با برچسب، نام، شناسه، کلاس، placeholder و ویژگی‌های ARIA.
+- **پیش‌نمایش زنده:** هنگام ساخت فیلد، مقدار تولیدشده را همان‌جا ببین.
+- **دو تم و دو زبان:** روشن/تیره با حالت هماهنگ با سیستم، و رابط فارسی/انگلیسی با RTL کامل.
+- **پیشرفت آرام:** سطح، امتیاز، زنجیرهٔ روزهای فعال و ۱۸ نشان محلی. با «حالت ساده» کاملاً خاموش می‌شود.
+- **کاملاً محلی:** بدون Firebase، حساب، همگام‌سازی ابری، تلمتری یا درخواست شبکه.
 
-The ready-to-install build is attached to each GitHub release.
+## نصب (unpacked)
 
-1. Open [Releases](https://github.com/MahdiTa97/fake-filler-extension/releases).
-2. Download `fake-filler-fa-4.3.0.zip` and extract it to a permanent folder.
-3. Open `chrome://extensions` (or `edge://extensions`).
-4. Enable **Developer mode**.
-5. Click **Load unpacked** and select the extracted folder (the one containing `manifest.json`).
-6. Optional: set the shortcut at `chrome://extensions/shortcuts`.
+1. فایل `fake-filler-fa-5.0.0.zip` را از [صفحهٔ ریلیز](https://github.com/MahdiTa97/fake-filler-extension/releases/latest) دانلود و در پوشه‌ای ثابت استخراج کن.
+2. در کروم `chrome://extensions` را باز کن و **Developer mode** را روشن کن.
+3. **Load unpacked** را بزن و پوشهٔ استخراج‌شده را انتخاب کن.
+4. روی هر فرمی `Ctrl+Shift+F` بزن (`Command+Shift+F` در مک).
 
-The extracted folder must stay in place; removing or moving it disables the extension. Updates are manual: download the next release, replace the folder contents, and click **Reload** on the extension card.
+اگر میان‌بر کار نکرد، در `chrome://extensions/shortcuts` آن را تنظیم کن.
 
-### Build from source
+> نسخهٔ ۵ تنظیمات نسخه‌های قبلی را مهاجرت نمی‌دهد. اگر از نسخهٔ قدیمی می‌آیی، از تنظیمات پشتیبان بگیر یا پروفایل‌ها را دوباره بساز.
+
+## میان‌برها
+
+| میان‌بر | کار |
+|---|---|
+| `Ctrl+Shift+F` | پر کردن همهٔ فیلدهای صفحه |
+| `Ctrl+Shift+I` (اختیاری) | پر کردن فیلد فوکوس‌شده |
+| تنظیم‌نشده | پر کردن همین فرم |
+
+میان‌برها فقط وقتی کار می‌کنند که صفحه فوکوس داشته باشد. همه را می‌توانی در `chrome://extensions/shortcuts` عوض کنی.
+
+## داده‌ها
+
+| نوع | نمونه |
+|---|---|
+| نام | سارا |
+| کد ملی | ۳۶۹۷۳۹۵۶۲۹ (با رقم کنترلی معتبر) |
+| تاریخ شمسی | ۱۴۰۳/۰۱/۰۴ |
+| کد پستی | ۱۲۶۱۲۱۷۱۴۷ |
+| شهر / استان | تهران / تهران |
+| آدرس | خیابان شریعتی، پلاک ۴۱، تهران |
+| ایمیل | `sara.62@mailinator.com` |
+| تلفن | ۰۹۱۲۳۴۵۶۷۸۹ |
+
+همهٔ مقادیر روی دستگاه تو تولید می‌شوند.
+
+## حریم خصوصی
+
+- تنظیمات در `chrome.storage.local` ذخیره می‌شوند.
+- آمار پیشرفت در کلید جداگانه و خارج از فایل پشتیبان تنظیمات نگه‌داری می‌شود.
+- افزونه هیچ درخواست شبکه‌ای ندارد.
+- مجوزها: `storage` برای تنظیمات محلی، `scripting`/`activeTab` برای پرکردن صفحه، `contextMenus` برای منوی راست‌کلیک.
+
+جزئیات در [PRIVACY.md](PRIVACY.md).
+
+## توسعه
 
 ```bash
 npm install
+npm run build     # بیلد تولیدی در dist/
+npm run watch     # بیلد توسعه
+```
+
+اگر Node جدید داری و webpack 4 خطای OpenSSL داد:
+
+```bash
 NODE_OPTIONS=--openssl-legacy-provider npm run build
 ```
 
-Load the generated `dist/` folder the same way. Webpack 4 needs the legacy OpenSSL provider on Node 17+.
+ساخت تصاویر فروشگاه و اسکرین‌شات‌ها:
 
-## Default shortcut
+```bash
+./scripts/screenshots.sh
+```
 
-Use **_CTRL+SHIFT+F_** on Windows and **_CMD+SHIFT+F_** on Mac to fire the extension. If the shortcut does not work, set it at `chrome://extensions/shortcuts`.
+پیش‌نمایش صفحهٔ معرفی:
+
+```bash
+cd docs && python3 -m http.server 8000
+```
+
+### ساختار
+
+```
+src/
+  common/          موتور پرکردن، تولید داده، i18n، آمار، ترجیح‌ها
+  content_script/  اجرای موتور در صفحه
+  service_worker/  میان‌برها، منوی راست‌کلیک، بج
+  options/         رابط تنظیمات (React + کیت اختصاصی)
+  popup/           پاپ‌آپ
+  locales/         دیکشنری‌های فارسی و انگلیسی
+  styles/          توکن‌ها و پایه
+docs/              صفحهٔ فرود برای GitHub Pages
+store/             متن و تصاویر Chrome Web Store
+scripts/           آیکون‌ها، اسکرین‌شات‌ها، پیش‌نمایش
+```
+
+## مشارکت
+
+پیش از تغییر، [CONTRIBUTING.md](CONTRIBUTING.md) را بخوان. برای گزارش باگ از [issue tracker](https://github.com/MahdiTa97/fake-filler-extension/issues) استفاده کن.
+
+## لایسنس
+
+MIT. این پروژه بر پایهٔ [Fake Filler](https://github.com/FakeFiller/fake-filler-extension) ساختهٔ Hussein Shabbir است و وابستگی رسمی به ناشر اصلی ندارد. فایل اصلی [LICENSE](LICENSE) حفظ شده است.
+
+---
+
+## English
+
+Fake Filler FA is a Chrome extension that fills forms with realistic Persian data: names, national IDs, Jalali dates, addresses, cities, provinces, postal codes, emails and phone numbers. Profiles let you keep a different field set per site. Everything runs locally — no account, no cloud sync, no telemetry, no network requests.
+
+Install the unpacked build from the [latest release](https://github.com/MahdiTa97/fake-filler-extension/releases/latest), press `Ctrl+Shift+F` on any form, and use the popup to pick a profile. The interface can be switched between Persian (RTL) and English; generated data stays Persian.
+
+MIT licensed, based on Fake Filler by Hussein Shabbir.

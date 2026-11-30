@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preview</title>
+    <link rel="stylesheet" href="build/options.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const theme = params.get("theme") || "dark";
+      const language = params.get("lang") || "fa";
+      const today = new Date();
+      const days = {};
+      const pattern = [0, 14, 8, 23, 0, 31, 12];
+      for (let i = 6; i >= 0; i -= 1) {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+        const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        const fields = pattern[6 - i];
+        days[key] = { fills: fields > 0 ? Math.max(1, Math.round(fields / 8)) : 0, fields };
+      }
+      const field = (type, name, match, extra) => Object.assign({ type, name, match }, extra || {});
+      const options = {
+        version: 1,
+        agreeTermsFields: ["agree", "terms", "conditions"],
+        confirmFields: ["confirm", "reenter", "retype", "repeat"],
+        defaultMaxLength: 20,
+        enableContextMenu: true,
+        fieldMatchSettings: { matchLabel: true, matchName: true, matchId: true, matchPlaceholder: false, matchAriaLabel: true, matchAriaLabelledBy: true, matchClass: false },
+        fields: [
+          field("username", "Username", ["userid", "username", "نامکاربری", "یوزرنیم"]),
+          field("first-name", "First Name", ["firstname", "(?:^| )نام(?: |$)"]),
+          field("last-name", "Last Name", ["lastname", "surname", "نامخانوادگی"]),
+          field("email", "Email Address", ["email", "ایمیل", "پستالکترونیک"], { emailHostname: "list", emailHostnameList: ["mailinator.com"], emailUsername: "random", emailUsernameList: [] }),
+          field("iran-national-id", "Iranian National ID", ["nationalid", "melicode", "کد ملی"]),
+          field("persian-date", "Persian Date", ["persiandate", "تاریخ شمسی"]),
+          field("persian-postal-code", "Iranian Postal Code", ["postalcode", "کد پستی"]),
+          field("persian-city", "Persian City", ["city", "شهر"]),
+          field("persian-province", "Persian Province", ["province", "استان"]),
+          field("persian-address", "Persian Address", ["address", "آدرس", "نشانی"]),
+          field("telephone", "Telephone Number", ["phone", "mobile", "تلفن", "موبایل"], { template: "09XXXXXXXXX" }),
+          field("number", "A Random Number between 1 and 1000", ["income", "number", "عدد"], { min: 1, max: 1000, decimalPlaces: 0 })
+        ],
+        ignoredFields: ["captcha", "hipinputtext"],
+        ignoreFieldsWithContent: false,
+        ignoreHiddenFields: true,
+        passwordSettings: { mode: "defined", password: "Pa$$w0rd!" },
+        profiles: [
+          {
+            name: "Checkout",
+            urlMatch: "example\\.com/checkout",
+            fields: [
+              field("full-name", "Full Name", ["name", "نام کامل"]),
+              field("iran-national-id", "National ID", ["nationalid", "کد ملی"]),
+              field("persian-address", "Shipping Address", ["address", "آدرس"]),
+              field("telephone", "Mobile", ["mobile", "موبایل"], { template: "09XXXXXXXXX" })
+            ]
+          },
+          {
+            name: "Admin panel",
+            urlMatch: "admin\\.example\\.com",
+            fields: [field("email", "Email", ["email", "ایمیل"]), field("username", "Username", ["username"])]
+          }
+        ],
+        triggerClickEvents: true
+      };
+      const stats = {
+        version: 1,
+        xp: 186,
+        totals: { fills: 12, fields: 146 },
+        days: days,
+        streak: { current: 3, best: 5, lastDay: null },
+        achievements: {
+          firstFill: "2026-11-20T10:00:00.000Z",
+          firstProfile: "2026-11-21T10:00:00.000Z",
+          firstPersianField: "2026-11-21T10:05:00.000Z",
+          fields100: "2026-11-25T10:00:00.000Z",
+          streak3: "2026-11-29T10:00:00.000Z"
+        },
+        quests: { fill: "2026-11-20T10:00:00.000Z", profile: "2026-11-21T10:00:00.000Z", field: "2026-11-21T10:05:00.000Z", shortcut: "2026-11-21T10:10:00.000Z" },
+        typesUsed: { "iran-national-id": 8, "persian-date": 4, "persian-city": 6, "persian-province": 3, "persian-address": 5, "persian-postal-code": 2, email: 7, telephone: 5, "full-name": 6, number: 2 },
+        languagesUsed: ["fa", "en"],
+        counts: { profiles: 2, customFields: 6, validUrlPatterns: 2 },
+        hours: [0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+        dailyGoal: { enabled: true, target: 3 },
+        simpleMode: false,
+        recent: [
+          { kind: "fill", at: "2026-11-30T10:00:00.000Z", fields: 12 },
+          { kind: "field", at: "2026-11-29T10:00:00.000Z", name: "کد ملی" },
+          { kind: "profile", at: "2026-11-28T10:00:00.000Z", name: "Checkout" },
+          { kind: "level", at: "2026-11-27T10:00:00.000Z", level: 3 }
+        ]
+      };
+      const commands = [
+        { name: "fill_all_inputs", shortcut: "Ctrl+Shift+F", description: "Fill all" },
+        { name: "fill_this_form", shortcut: "", description: "Fill form" },
+        { name: "fill_this_input", shortcut: "Ctrl+Shift+I", description: "Fill input" }
+      ];
+      window.chrome = {
+        storage: {
+          local: {
+            get: (keys, cb) => {
+              if (keys === "uiPreferences") return cb({ uiPreferences: { theme: theme, language: language } });
+              if (keys === "fillStats") return cb({ fillStats: stats });
+              if (keys === "options") return cb({ options: options });
+              return cb({});
+            },
+            set: (items, cb) => cb && cb()
+          }
+        },
+        runtime: {
+          sendMessage: () => {},
+          getManifest: () => ({ version: "5.0.0" }),
+          getURL: (path) => path,
+          lastError: null
+        },
+        i18n: { getUILanguage: () => language, getMessage: (key) => key },
+        commands: { getAll: (cb) => cb(commands) },
+        tabs: { create: () => {} },
+        contextMenus: { removeAll: () => {}, create: () => {} }
+      };
+    </script>
+    <script src="build/options.js"></script>
+    <script>
+      setTimeout(function () {
+        const open = params.get("open");
+        if (open === "tour") {
+          const start = document.querySelector(".ff-welcome .ff-btn");
+          if (start) start.click();
+        } else if (open) {
+          const add = document.querySelector(".ff-field-add");
+          if (add) add.click();
+          if (open === "fieldDetails") {
+            setTimeout(function () {
+              const card = document.querySelector(".ff-type-card");
+              if (card) card.click();
+            }, 500);
+          }
+        }
+        const index = params.get("onlyCard");
+        if (index !== null) {
+          const cards = document.querySelectorAll(".ff-card");
+          cards.forEach(function (card, cardIndex) {
+            if (cardIndex !== parseInt(index, 10)) card.style.display = "none";
+          });
+        }
+      }, 1200);
+    </script>
+  </body>
+</html>

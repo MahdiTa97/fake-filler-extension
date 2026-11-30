@@ -1,37 +1,60 @@
-# Privacy notes — Fake Filler FA
+# سیاست حریم خصوصی — Fake Filler FA
 
-Fake Filler FA is an unofficial, independent fork of the MIT-licensed Fake Filler extension. It is **not affiliated** with the upstream project or its publisher. The original `LICENSE` and attribution are kept.
+آخرین به‌روزرسانی: ۳۰ نوامبر ۲۰۲۶ — نسخهٔ ۵.۰.۰
 
-## Local by design
+## خلاصه
 
-Form filling runs in the content script inside the page you are testing. Persian values are generated locally from data bundled with the extension. No generated form data is sent to a server.
+Fake Filler FA یک افزونهٔ کاملاً محلی است. هیچ حسابی ندارد، هیچ داده‌ای را آپلود نمی‌کند و هیچ درخواست شبکه‌ای نمی‌فرستد. تمام داده‌های تولیدشده روی دستگاه خودت ساخته می‌شوند.
 
-The fork has **no** Firebase, account system, cloud sync, subscription/Pro check, telemetry, analytics, remote code, or new network endpoint. It does not contact the upstream project's services.
+## چه چیزی ذخیره می‌شود؟
 
-## Storage
+فقط در حافظهٔ محلی افزونه (`chrome.storage.local`):
 
-Settings, profiles, and custom fields are stored in `chrome.storage.local`. They stay on your machine and are not uploaded. Removing the unpacked extension clears its local storage.
+- **تنظیمات:** گزینه‌های تطبیق فیلد، رفتار پرکردن، رمز عبور، پروفایل‌ها و فیلدهای سفارشی.
+- **ترجیح‌های ظاهر:** تم و زبان رابط.
+- **آمار پیشرفت:** تعداد فیلدهای پر شده، امتیاز، سطح، زنجیرهٔ روزهای فعال، هدف روزانه و نشان‌ها.
 
-## Permissions and page access
+این داده‌ها فقط روی همین مرورگر می‌مانند. با حذف افزونه پاک می‌شوند.
 
-The manifest declares the content-script match pattern:
+## چه چیزی فرستاده نمی‌شود؟
 
-```text
-<all_urls>
-```
+- هیچ داده‌ای به هیچ سروری ارسال نمی‌شود.
+- هیچ تلمتری، تحلیل رفتار یا ردیابی وجود ندارد.
+- هیچ حساب کاربری، ورود یا همگام‌سازی ابری وجود ندارد.
+- هیچ درخواست شبکه‌ای — حتی برای فونت یا به‌روزرسانی — انجام نمی‌شود. فونت Vazirmatn همراه بسته است.
 
-It is in `content_scripts.matches`, not in `host_permissions`; the manifest has no `host_permissions` entry. Content scripts therefore run in all frames on every page the extension can access, including `file://` pages when **Allow access to file URLs** is enabled. That scope is what lets the shortcut fill forms on any test page.
+## مجوزها و دلیل آن‌ها
 
-The extension acts only when you invoke it: the toolbar button, `Ctrl+Shift+F` / `Command+Shift+F`, or the context menu. It then reads the visible form fields and writes generated test values.
+| مجوز | دلیل |
+|---|---|
+| `storage` | نگه‌داری تنظیمات، پروفایل‌ها، فیلدها، ترجیح ظاهر و آمار روی دستگاه. |
+| `activeTab` | دسترسی موقت به تب جاری وقتی کاربر خودش افزونه را اجرا می‌کند. |
+| `scripting` | اجرای موتور پرکردن در صفحهٔ جاری. |
+| `contextMenus` | افزودن گزینه‌های «پر کردن همه»، «همین فرم» و «همین فیلد» به منوی راست‌کلیک. |
 
-## Links and attribution
+افزونه به تاریخچهٔ مرور، تب‌های دیگر، کوکی‌ها یا دادهٔ فرم‌های ذخیره‌شده دسترسی ندارد. محتوای فرم‌ها فقط در همان صفحه تولید و نوشته می‌شود و جایی ذخیره نمی‌شود.
 
-The options page and README link only to this fork's GitHub repository and issues. Upstream store, pricing, support, and account links are not part of the extension. The MIT license and a short attribution to the original project remain in `LICENSE`.
+## پشتیبان‌گیری
 
-## Removing it
+فایل پشتیبان را خودت به‌صورت دستی از صفحهٔ تنظیمات می‌سازی و دانلود می‌کنی. این فایل شامل تنظیمات و پروفایل‌هاست، نه آمار پیشرفت. هر جا که بخواهی می‌توانی آن را نگه داری؛ افزونه خودش هیچ نسخه‌ای را جای دیگری نمی‌فرستد.
 
-Remove **Fake Filler FA** from `chrome://extensions` and re-enable the store Fake Filler if you want the original. Removing the unpacked extension clears its `chrome.storage.local` data; the store extension's own settings are untouched.
+## کنترل کاربر
 
-## Caveat
+- «بازنشانی تنظیمات» گزینه‌های تطبیق و پرکردن را به حالت اولیه برمی‌گرداند.
+- «بازنشانی آمار» همهٔ سطح‌ها، امتیازها و نشان‌ها را پاک می‌کند.
+- «حالت ساده» همهٔ بخش‌های گیمیفیکیشن را پنهان می‌کند.
+- حذف افزونه از کروم تمام داده‌های محلی را پاک می‌کند.
 
-This is a personal fork of Fake Filler. Review `src/` and the built `dist/` before relying on it in a sensitive browser profile.
+## تغییرات
+
+اگر روزی رفتار دادهٔ این افزونه تغییر کند، این سند و متن Chrome Web Store هم به‌روزرسانی می‌شوند. نسخهٔ فعلی هیچ ارتباط شبکه‌ای ندارد.
+
+## تماس
+
+برای پرسش یا گزارش مشکل: [issue tracker](https://github.com/MahdiTa97/fake-filler-extension/issues)
+
+---
+
+## English summary
+
+Fake Filler FA stores settings, profiles, appearance preferences and progress statistics in `chrome.storage.local` only. It sends nothing over the network, has no account or cloud sync, and bundles its font locally. Permissions are limited to `storage`, `activeTab`, `scripting` and `contextMenus`. Removing the extension deletes all local data. Full details above.

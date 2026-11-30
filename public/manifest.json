@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
   "short_name": "__MSG_extensionName_short__",
-  "version": "4.3.0",
+  "version": "5.0.0",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "icons": {
@@ -13,7 +13,12 @@
     "96": "images/icon-96.png",
     "128": "images/icon-128.png"
   },
-  "permissions": ["contextMenus", "activeTab", "storage", "scripting"],
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
   "action": {
     "default_icon": {
       "16": "images/icon-16.png",
@@ -23,7 +28,8 @@
       "96": "images/icon-96.png",
       "128": "images/icon-128.png"
     },
-    "default_title": "__MSG_ActionTitle__"
+    "default_title": "__MSG_ActionTitle__",
+    "default_popup": "popup.html"
   },
   "commands": {
     "fill_all_inputs": {
@@ -42,8 +48,12 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["build/content-script.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "build/content-script.js"
+      ],
       "all_frames": true
     }
   ],

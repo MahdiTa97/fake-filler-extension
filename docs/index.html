@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fake Filler FA — پرکنندهٔ فرم فارسی</title>
+    <meta
+      name="description"
+      content="افزونهٔ کروم برای پر کردن فرم‌ها با دادهٔ فارسی واقع‌نما: نام، کد ملی، تاریخ شمسی، آدرس، شهر، استان و کد پستی. آفلاین، بدون حساب، با پروفایل جداگانه برای هر سایت."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="assets/icon-64.png" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <img src="assets/icon-64.png" width="30" height="30" alt="" />
+        <span class="brand__name">Fake Filler FA</span>
+        <span class="brand__version">v5.0.0</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features" data-i18n="navFeatures">ویژگی‌ها</a>
+        <a href="#demo" data-i18n="navDemo">دمو</a>
+        <a href="#install" data-i18n="navInstall">نصب</a>
+        <a href="#faq" data-i18n="navFaq">پرسش‌ها</a>
+      </nav>
+      <div class="site-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" /></svg>
+        </button>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Language">EN</button>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/MahdiTa97/fake-filler-extension" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero__text">
+          <p class="eyebrow" data-i18n="heroEyebrow">افزونهٔ کروم · نسخهٔ ۵</p>
+          <h1 data-i18n="heroTitle">فرم را پر کن.<br />فارسی، واقع‌نما، آفلاین.</h1>
+          <p class="lede" data-i18n="heroLede">
+            نام، کد ملی، تاریخ شمسی، آدرس، شهر، استان و کد پستی؛ همه روی دستگاه تو ساخته می‌شوند. برای هر سایت پروفایل جدا بساز و با یک میان‌بر پر کن.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="https://github.com/MahdiTa97/fake-filler-extension/releases/latest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12M7 10.5l5 5 5-5M4 21h16" /></svg>
+              <span data-i18n="download">دانلود از گیت‌هاب</span>
+            </a>
+            <a class="btn btn--secondary btn--lg" href="#install" data-i18n="installGuide">راهنمای نصب</a>
+          </div>
+          <ul class="hero__meta">
+            <li data-i18n="metaFree">رایگان و MIT</li>
+            <li data-i18n="metaNoAccount">بدون حساب</li>
+            <li data-i18n="metaOffline">بدون درخواست شبکه</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="mock">
+            <div class="mock__head">
+              <img src="assets/icon-64.png" width="24" height="24" alt="" />
+              <div>
+                <strong>Fake Filler FA</strong>
+                <span data-i18n="mockTagline">فرم‌ها را با دادهٔ فارسی پر کن</span>
+              </div>
+            </div>
+            <div class="mock__body">
+              <span class="mock__label" data-i18n="mockProfile">پروفایل</span>
+              <div class="mock__select"><span>Checkout</span><em data-i18n="mockMatch">این سایت</em></div>
+              <div class="mock__cta" data-i18n="mockFill">پر کردن همهٔ فیلدها</div>
+              <div class="mock__secondary" data-i18n="mockForm">پر کردن همین فرم</div>
+              <div class="mock__stats">
+                <div><strong>37</strong><span data-i18n="mockFields">فیلد امروز</span></div>
+                <div><strong>12</strong><span data-i18n="mockFills">پرکردن امروز</span></div>
+                <div><strong>3</strong><span data-i18n="mockStreak">روز پیاپی</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-glow"></div>
+        </div>
+      </section>
+
+      <section class="trust">
+        <span data-i18n="trustLocal">۱۰۰٪ محلی</span>
+        <span data-i18n="trustNoCloud">بدون همگام‌سازی ابری</span>
+        <span data-i18n="trustData">دادهٔ فارسی واقع‌نما</span>
+        <span data-i18n="trustLicence">مجوز MIT</span>
+      </section>
+
+      <section class="section" id="demo">
+        <div class="section__head">
+          <p class="eyebrow" data-i18n="demoEyebrow">دادهٔ زنده</p>
+          <h2 data-i18n="demoTitle">همان چیزی که در فرم می‌نشیند</h2>
+          <p data-i18n="demoBody">هر مقدار روی دستگاه تو ساخته می‌شود. برای دیدن نمونهٔ دیگر دکمه را بزن.</p>
+        </div>
+        <div class="demo-grid" id="demoGrid"></div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section__head">
+          <p class="eyebrow" data-i18n="featuresEyebrow">ویژگی‌ها</p>
+          <h2 data-i18n="featuresTitle">برای تست فرم، نه برای فرم‌های واقعی</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature__icon">◎</span>
+            <h3 data-i18n="f1Title">پروفایل برای هر سایت</h3>
+            <p data-i18n="f1Body">هر پروفایل یک الگوی URL و فهرست فیلدهای خودش را دارد. پروفایل منطبق خودکار انتخاب می‌شود.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">⌘</span>
+            <h3 data-i18n="f2Title">میان‌بر و پاپ‌آپ</h3>
+            <p data-i18n="f2Body">با Ctrl+Shift+F کل صفحه را پر کن، یا از پاپ‌آپ پروفایل را انتخاب کن.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">ف</span>
+            <h3 data-i18n="f3Title">شش نوع دادهٔ فارسی</h3>
+            <p data-i18n="f3Body">کد ملی معتبر، تاریخ شمسی، آدرس، شهر، استان و کد پستی؛ همراه با اعتبارسنجی.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">Aa</span>
+            <h3 data-i18n="f4Title">فیلد سفارشی نامحدود</h3>
+            <p data-i18n="f4Body">برچسب، نام، شناسه، کلاس و ARIA را به هم وصل کن؛ پیش‌نمایش زندهٔ مقدار را ببین.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">◐</span>
+            <h3 data-i18n="f5Title">روشن و تیره</h3>
+            <p data-i18n="f5Body">هماهنگ با سیستم یا انتخاب دستی، با کنتراست کامل و پشتیبانی از کاهش حرکت.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">فا</span>
+            <h3 data-i18n="f6Title">دوزبانه و راست‌به‌چپ</h3>
+            <p data-i18n="f6Body">رابط فارسی و انگلیسی، با چیدمان RTL کامل و اعداد بومی.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="install">
+        <div class="section__head">
+          <p class="eyebrow" data-i18n="installEyebrow">نصب</p>
+          <h2 data-i18n="installTitle">سه گام، بدون حساب</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="steps__num">1</span>
+            <h3 data-i18n="s1Title">فایل ZIP را دانلود کن</h3>
+            <p data-i18n="s1Body">از صفحهٔ ریلیز گیت‌هاب، آخرین نسخه را بگیر و در پوشه‌ای ثابت استخراج کن.</p>
+          </li>
+          <li>
+            <span class="steps__num">2</span>
+            <h3 data-i18n="s2Title">Developer mode را روشن کن</h3>
+            <p data-i18n="s2Body">در chrome://extensions گزینهٔ Developer mode را فعال و Load unpacked را بزن.</p>
+          </li>
+          <li>
+            <span class="steps__num">3</span>
+            <h3 data-i18n="s3Title">فرم را پر کن</h3>
+            <p data-i18n="s3Body">روی هر فرمی Ctrl+Shift+F بزن یا آیکون افزونه را باز کن.</p>
+          </li>
+        </ol>
+        <div class="shortcuts">
+          <div><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F</kbd><span data-i18n="scAll">پر کردن همه</span></div>
+          <div><span class="shortcuts__empty" data-i18n="scCustom">بقیهٔ میان‌برها را در تنظیمات کروم بگذار</span></div>
+        </div>
+      </section>
+
+      <section class="section section--split" id="privacy">
+        <div>
+          <p class="eyebrow" data-i18n="privacyEyebrow">حریم خصوصی</p>
+          <h2 data-i18n="privacyTitle">داده‌ات از دستگاه بیرون نمی‌رود</h2>
+          <p data-i18n="privacyBody">
+            نه حسابی هست، نه تلمتری و نه درخواست شبکه‌ای. تنظیمات و آمار در حافظهٔ محلی افزونه ذخیره می‌شوند. می‌توانی هر وقت خواستی پشتیبان بگیری یا همه را پاک کنی.
+          </p>
+          <a class="btn btn--secondary" href="https://github.com/MahdiTa97/fake-filler-extension/blob/master/PRIVACY.md" target="_blank" rel="noreferrer" data-i18n="privacyLink">خواندن سیاست حریم خصوصی</a>
+        </div>
+        <ul class="checks">
+          <li data-i18n="p1">بدون Firebase یا حساب کاربری</li>
+          <li data-i18n="p2">بدون همگام‌سازی ابری</li>
+          <li data-i18n="p3">بدون تلمتری یا ردیابی</li>
+          <li data-i18n="p4">بدون endpoint جدید</li>
+          <li data-i18n="p5">پشتیبان‌گیری دستی و محلی</li>
+        </ul>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__head">
+          <p class="eyebrow" data-i18n="faqEyebrow">پرسش‌های متداول</p>
+          <h2 data-i18n="faqTitle">چیزهایی که ممکن است بپرسی</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary data-i18n="q1">روی هر سایتی کار می‌کند؟</summary>
+            <p data-i18n="a1">روی صفحه‌های معمول وب اجرا می‌شود. فیلدهای داخل iframeهای دامنهٔ دیگر یا shadow rootهای بسته ممکن است در دسترس نباشند.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">چرا یک فیلد خالی ماند؟</summary>
+            <p data-i18n="a2">ممکن است مخفی، غیرفعال، فقط‌خواندنی یا در فهرست نادیده‌گرفتن باشد. تنظیمات تطبیق را بررسی کن.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3">داده‌ام جایی فرستاده می‌شود؟</summary>
+            <p data-i18n="a3">نه. افزونه هیچ درخواست شبکه‌ای ندارد و همه‌چیز محلی است.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4">می‌توانم رابط را انگلیسی کنم؟</summary>
+            <p data-i18n="a4">بله. در تنظیمات، زبان را به انگلیسی تغییر بده. دادهٔ تولیدشده فارسی می‌ماند.</p>
+          </details>
+          <details>
+            <summary data-i18n="q5">چطور تنظیماتم را به دستگاه دیگری ببرم؟</summary>
+            <p data-i18n="a5">از تنظیمات یک فایل پشتیبان بگیر و روی دستگاه دیگر وارد کن. آمار و ظاهر در پشتیبان نیستند.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <h2 data-i18n="ctaTitle">آماده‌ای فرم‌ها را پر کنی؟</h2>
+        <p data-i18n="ctaBody">نسخهٔ ۵ را نصب کن؛ در حدود یک دقیقه راه می‌افتد.</p>
+        <a class="btn btn--primary btn--lg" href="https://github.com/MahdiTa97/fake-filler-extension/releases/latest" data-i18n="download">دانلود از گیت‌هاب</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Fake Filler FA</span>
+      <span aria-hidden="true">·</span>
+      <span data-i18n="footerLicence">مجوز MIT</span>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/MahdiTa97/fake-filler-extension" target="_blank" rel="noreferrer">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/MahdiTa97/fake-filler-extension/blob/master/PRIVACY.md" target="_blank" rel="noreferrer" data-i18n="footerPrivacy">حریم خصوصی</a>
+    </footer>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
