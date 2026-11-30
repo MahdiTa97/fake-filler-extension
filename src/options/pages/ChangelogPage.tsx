@@ -1,6 +1,6 @@
 import React from "react";
 
-import { formatDate, t, useLocale } from "src/common/ui-i18n";
+import { formatDate, MessageKey, t, useLocale } from "src/common/ui-i18n";
 import { Badge, Card, PageHeader } from "src/options/components/ui/Layout";
 import Icon from "src/options/components/ui/Icon";
 
@@ -8,10 +8,10 @@ interface Release {
   version: string;
   date?: string;
   current?: boolean;
-  added?: string[];
-  changed?: string[];
-  fixed?: string[];
-  removed?: string[];
+  added?: MessageKey[];
+  changed?: MessageKey[];
+  fixed?: MessageKey[];
+  removed?: MessageKey[];
 }
 
 const releases: Release[] = [
@@ -19,35 +19,28 @@ const releases: Release[] = [
     version: "5.0.0",
     current: true,
     added: [
-      "پاپ‌آپ با انتخاب پروفایل، پر کردن همه و پر کردن همین فرم",
-      "تم روشن و تیره با حالت هماهنگ با سیستم",
-      "رابط دوزبانهٔ فارسی و انگلیسی با چیدمان راست‌به‌چپ کامل",
-      "صفحهٔ پیشرفت با سطح، امتیاز، زنجیرهٔ روزانه و ۱۸ نشان",
-      "مودال فیلد با پیش‌نمایش زندهٔ داده",
-      "صفحهٔ راهنما با نمونه‌های واقعی و پرسش‌های متداول",
+      "changelog.v5.added1",
+      "changelog.v5.added2",
+      "changelog.v5.added3",
+      "changelog.v5.added4",
+      "changelog.v5.added5",
+      "changelog.v5.added6",
     ],
     changed: [
-      "بازطراحی کامل ناوبری و همهٔ صفحات تنظیمات",
-      "کیت رابط اختصاصی به‌جای استایل‌های Bootstrap",
-      "ورودی‌های CSV به چیپ‌اینپوت تبدیل شدند",
-      "فونت Vazirmatn همراه افزونه عرضه می‌شود",
+      "changelog.v5.changed1",
+      "changelog.v5.changed2",
+      "changelog.v5.changed3",
+      "changelog.v5.changed4",
     ],
-    fixed: [
-      "کنتراست متن در هر دو تم",
-      "حلقهٔ فوکوس و ناوبری کامل با کیبورد",
-      "جهت‌دهی متن‌های فارسی در محیط راست‌به‌چپ",
-    ],
-    removed: ["Bootstrap، react-bootstrap و jQuery از بستهٔ افزونه"],
+    fixed: ["changelog.v5.fixed1", "changelog.v5.fixed2", "changelog.v5.fixed3"],
+    removed: ["changelog.v5.removed1"],
   },
   {
     version: "4.3.0",
     date: "2026-11-30",
-    added: ["آیکون و لوگوی تیره/سبز هماهنگ با برند", "تم تیرهٔ اولیه برای تنظیمات"],
-    changed: [
-      "افزونه کاملاً مستقل شد: بدون حساب، همگام‌سازی ابری یا بررسی Pro",
-      "همهٔ قابلیت‌های محلی قبلاً Pro باز شدند: پروفایل و فیلد نامحدود",
-    ],
-    removed: ["Firebase، ورود کاربر و تلمتری"],
+    added: ["changelog.v43.added1", "changelog.v43.added2"],
+    changed: ["changelog.v43.changed1", "changelog.v43.changed2"],
+    removed: ["changelog.v43.removed1"],
   },
 ];
 
@@ -58,7 +51,7 @@ function Category({
   icon,
 }: {
   label: string;
-  items?: string[];
+  items?: MessageKey[];
   tone: "accent" | "info" | "warning" | "danger";
   icon: "plus" | "refresh" | "check" | "trash";
 }) {
@@ -74,7 +67,7 @@ function Category({
       </span>
       <ul className="ff-release__items">
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>{t(item)}</li>
         ))}
       </ul>
     </div>

@@ -202,7 +202,7 @@ export default function Popup() {
           {matched >= 0 && (
             <p className="ffp__match-note">
               <Icon name="target" size={12} />
-              {t("popup.matchesSite")}: {profiles[matched].name}
+              {t("popup.matchesSite")}
             </p>
           )}
         </div>

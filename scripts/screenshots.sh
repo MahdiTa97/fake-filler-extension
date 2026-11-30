@@ -37,7 +37,7 @@ capture "profiles light" "$BASE/preview-options.html?theme=light&lang=fa#/profil
 capture "progress dark" "$BASE/preview-options.html?theme=dark&lang=fa#/progress" 1280 800 store/screenshots/03-progress.png
 capture "settings" "$BASE/preview-options.html?theme=dark&lang=fa#/settings" 1280 800 store/screenshots/04-settings.png
 
-capture "popup raw" "$BASE/preview-popup.html?theme=dark&lang=fa" 360 640 /tmp/opencode/popup-raw.png
+capture "popup raw" "$BASE/preview-popup.html?theme=dark&lang=fa" 360 460 /tmp/opencode/popup-raw.png
 python3 scripts/compose-popup.py /tmp/opencode/popup-raw.png store/screenshots/05-popup.png
 
 capture "promo tile" "$BASE/promo.html" 440 280 store/promo-440x280.png

@@ -7,7 +7,7 @@ source = Path(sys.argv[1])
 target = Path(sys.argv[2] if len(sys.argv) > 2 else "store/screenshots/05-popup.png")
 
 popup = Image.open(source).convert("RGBA")
-popup = popup.crop((0, 0, popup.width, min(popup.height, 560)))
+popup = popup.crop((0, 0, popup.width, min(popup.height, 460)))
 scale = 1.35
 popup = popup.resize((int(popup.width * scale), int(popup.height * scale)), Image.LANCZOS)
 
