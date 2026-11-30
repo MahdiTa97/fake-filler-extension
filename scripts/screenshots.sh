@@ -32,12 +32,12 @@ capture() {
 
 BASE="http://localhost:${PORT}"
 
-capture "overview dark" "$BASE/options.html?theme=dark&lang=fa" 1280 800 store/screenshots/01-overview.png
-capture "profiles light" "$BASE/options.html?theme=light&lang=fa#/profiles" 1280 800 store/screenshots/02-profiles.png
-capture "progress dark" "$BASE/options.html?theme=dark&lang=fa#/progress" 1280 800 store/screenshots/03-progress.png
-capture "settings" "$BASE/options.html?theme=dark&lang=fa#/settings" 1280 800 store/screenshots/04-settings.png
+capture "overview dark" "$BASE/preview-options.html?theme=dark&lang=fa" 1280 800 store/screenshots/01-overview.png
+capture "profiles light" "$BASE/preview-options.html?theme=light&lang=fa#/profiles" 1280 800 store/screenshots/02-profiles.png
+capture "progress dark" "$BASE/preview-options.html?theme=dark&lang=fa#/progress" 1280 800 store/screenshots/03-progress.png
+capture "settings" "$BASE/preview-options.html?theme=dark&lang=fa#/settings" 1280 800 store/screenshots/04-settings.png
 
-capture "popup raw" "$BASE/popup.html?theme=dark&lang=fa" 360 640 /tmp/opencode/popup-raw.png
+capture "popup raw" "$BASE/preview-popup.html?theme=dark&lang=fa" 360 640 /tmp/opencode/popup-raw.png
 python3 scripts/compose-popup.py /tmp/opencode/popup-raw.png store/screenshots/05-popup.png
 
 capture "promo tile" "$BASE/promo.html" 440 280 store/promo-440x280.png
