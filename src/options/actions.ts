@@ -10,6 +10,7 @@ import {
   MultipleLinesToArray,
   SaveFakeFillerOptions,
 } from "src/common/helpers";
+import { saveOptionsToDb } from "src/common/firebase";
 import {
   IFakeFillerOptions,
   IAppState,
@@ -20,6 +21,13 @@ import {
   FirebaseUser,
   FirebaseCustomClaims,
 } from "src/types";
+
+const SaveOptionsAndSync = (options: IFakeFillerOptions): void => {
+  SaveFakeFillerOptions(options);
+  saveOptionsToDb(options).then((updatedAt) => {
+    chrome.storage.local.set({ updatedAt });
+  });
+};
 
 export interface IFetchingOptionsAction {
   type: "FETCHING_OPTIONS";
@@ -112,7 +120,7 @@ export function saveOptions(options: IFakeFillerOptions, formValues?: IFakeFille
       return draft;
     });
 
-    SaveFakeFillerOptions(updatedOptions);
+    SaveOptionsAndSync(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -132,7 +140,7 @@ export function deleteCustomField(index: number, profileIndex: number): MyDefaul
       return draft;
     });
 
-    SaveFakeFillerOptions(updatedOptions);
+    SaveOptionsAndSync(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -152,7 +160,7 @@ export function saveSortedCustomFields(customFields: ICustomField[], profileInde
       return draft;
     });
 
-    SaveFakeFillerOptions(updatedOptions);
+    SaveOptionsAndSync(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -249,7 +257,7 @@ export function createCustomField(
       return draft;
     });
 
-    SaveFakeFillerOptions(updatedOptions);
+    SaveOptionsAndSync(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -276,7 +284,7 @@ export function saveCustomField(
       return draft;
     });
 
-    SaveFakeFillerOptions(updatedOptions);
+    SaveOptionsAndSync(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -305,7 +313,7 @@ export function deleteProfile(profileIndex: number): MyDefaultThunkResult {
       return draft;
     });
 
-    SaveFakeFillerOptions(updatedOptions);
+    SaveOptionsAndSync(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -330,7 +338,7 @@ export function createProfile(profile: IProfile): MyDefaultThunkResult {
       return draft;
     });
 
-    SaveFakeFillerOptions(updatedOptions);
+    SaveOptionsAndSync(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -347,7 +355,7 @@ export function saveProfile(profile: IProfile, profileIndex: number): MyDefaultT
       return draft;
     });
 
-    SaveFakeFillerOptions(updatedOptions);
+    SaveOptionsAndSync(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
