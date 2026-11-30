@@ -1,34 +1,32 @@
 # Privacy notes — Fake Filler FA
 
-Fake Filler FA is an unofficial fork of the open-source Fake Filler extension. It is **not affiliated** with the upstream project or its publisher.
+Fake Filler FA is an unofficial, independent fork of the MIT-licensed Fake Filler extension. It is **not affiliated** with the upstream project or its publisher. The original `LICENSE` and attribution are kept.
 
-## What stays local
+## Local by design
 
-Form filling runs in the content script inside the page you are testing. Persian values are generated locally from `src/common/dummy-data.ts` and the small algorithms in `src/common/data-generator.ts`. No generated form data is sent to a server by this fork.
+Form filling runs in the content script inside the page you are testing. Persian values are generated locally from data bundled with the extension. No generated form data is sent to a server.
 
-Settings, profiles, and custom fields are stored in `chrome.storage.local`, under the same `options` key used by upstream Fake Filler.
+The fork has **no** Firebase, account system, cloud sync, subscription/Pro check, telemetry, analytics, remote code, or new network endpoint. It does not contact the upstream project's services.
 
-## Upstream behaviour that is retained
+## Storage
 
-The options page still loads the upstream Firebase configuration for the `fake-filler` project (Firebase Auth and Firestore). Account sign-in, settings sync, and the Pro/subscription check are upstream features and are not removed by this fork.
+Settings, profiles, and custom fields are stored in `chrome.storage.local`. They stay on your machine and are not uploaded. Removing the unpacked extension clears its local storage.
 
-When you sign in and the account is treated as subscribed, the options page may write the current options document to Firestore under `users/{uid}` / `settings/{uid}`. If you do not sign in, the options page does not write that document. Firebase library code may still initialize against the project.
+## Permissions and page access
 
-The manifest keeps the upstream content-script match pattern:
+The manifest declares the content-script match pattern:
 
 ```text
 <all_urls>
 ```
 
-It is declared in `content_scripts.matches`, not in `host_permissions`; the manifest has no `host_permissions` entry. Content scripts therefore run in all frames on every page the extension can access, including `file://` pages when **Allow access to file URLs** is enabled. The fork does not narrow or expand that scope.
+It is in `content_scripts.matches`, not in `host_permissions`; the manifest has no `host_permissions` entry. Content scripts therefore run in all frames on every page the extension can access, including `file://` pages when **Allow access to file URLs** is enabled. That scope is what lets the shortcut fill forms on any test page.
 
-## What this fork changes
+The extension acts only when you invoke it: the toolbar button, `Ctrl+Shift+F` / `Command+Shift+F`, or the context menu. It then reads the visible form fields and writes generated test values.
 
-- Generator data and matching patterns (Persian names, words, cities, provinces, streets, national IDs, Jalali dates, addresses, postal codes).
-- Manifest name, version, shortcut, and removal of the store update URL/key.
-- Localized extension name and the new custom-field labels.
+## Links and attribution
 
-It does not add analytics, telemetry, remote code, or a new network endpoint.
+The options page and README link only to this fork's GitHub repository and issues. Upstream store, pricing, support, and account links are not part of the extension. The MIT license and a short attribution to the original project remain in `LICENSE`.
 
 ## Removing it
 
@@ -36,4 +34,4 @@ Remove **Fake Filler FA** from `chrome://extensions` and re-enable the store Fak
 
 ## Caveat
 
-This is a personal fork of Fake Filler. Review the diff before relying on it in a sensitive browser profile. Upstream is MIT-licensed; keep the LICENSE and attribution when redistributing.
+This is a personal fork of Fake Filler. Review `src/` and the built `dist/` before relying on it in a sensitive browser profile.

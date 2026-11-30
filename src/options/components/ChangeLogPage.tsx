@@ -34,7 +34,7 @@ const ChangeLogPage = () => {
       <ul>
         <li>
           Fill radio inputs using Randomized List custom field (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/131">#131</ExternalLink>)
+          #131)
         </li>
         <li>Use aria-label attribute for matching elements.</li>
         <li>Update settings without the need to reload tabs.</li>
@@ -57,11 +57,7 @@ const ChangeLogPage = () => {
       </p>
       <ul>
         <li>
-          <ExternalLink url="https://fakefiller.com">
-            <b>
-              The extension has been renamed to <mark>Fake Filler</mark>.
-            </b>
-          </ExternalLink>
+          <b>The extension has been renamed to <mark>Fake Filler</mark>.</b>
         </li>
         <li>Moved the email settings to custom fields.</li>
       </ul>
@@ -83,7 +79,7 @@ const ChangeLogPage = () => {
         <li>Add support for minimum and maximum values for dates using custom fields.</li>
         <li>
           Add optional decimal places to number fields (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/113">#113</ExternalLink>)
+          #113)
         </li>
       </ul>
       <hr />
@@ -93,7 +89,7 @@ const ChangeLogPage = () => {
       <ul>
         <li>
           Check name attribute before filling a radio input. (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/102">#102</ExternalLink>)
+          #102)
         </li>
       </ul>
       <hr />
@@ -143,11 +139,11 @@ const ChangeLogPage = () => {
       <ul>
         <li>
           Fixed a typo. (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/71">#71</ExternalLink>)
+          #71)
         </li>
         <li>
           Use all labels of fields for matching (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/66">#66</ExternalLink>
+          #66
           ).
         </li>
       </ul>
@@ -158,7 +154,7 @@ const ChangeLogPage = () => {
       <ul>
         <li>
           Fixed issue in setting select fields via custom field rules. (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/54">#54</ExternalLink>)
+          #54)
         </li>
         <li>Fixed issue with displaying keyboard shortcut descriptions in Chrome.</li>
       </ul>
@@ -231,7 +227,7 @@ const ChangeLogPage = () => {
       <ul>
         <li>
           Handling selects with a disabled selected value correctly. (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/33">#33</ExternalLink>)
+          #33)
         </li>
       </ul>
       <hr />
@@ -261,7 +257,7 @@ const ChangeLogPage = () => {
       <ul>
         <li>
           Fixed a call to a removed jQuery size() function call. (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/25">#25</ExternalLink>)
+          #25)
         </li>
       </ul>
       <hr />
@@ -278,15 +274,15 @@ const ChangeLogPage = () => {
       <ul>
         <li>
           Added option to always check certain checkboxes (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/11">#11</ExternalLink>)
+          #11)
         </li>
         <li>
           Support for non-latin characters in Import and Export (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/18">#18</ExternalLink>)
+          #18)
         </li>
         <li>
           Added default keyboard shortcuts (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/20">#20</ExternalLink>)
+          #20)
         </li>
       </ul>
       <hr />
@@ -296,7 +292,7 @@ const ChangeLogPage = () => {
       <ul>
         <li>
           Randomized list now works for select elements (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/10">#10</ExternalLink>
+          #10
           ).
         </li>
         <li>Bug fix when generating telephone number.</li>
@@ -308,7 +304,7 @@ const ChangeLogPage = () => {
       <ul>
         <li>
           Field matching now works with label text (
-          <ExternalLink url="https://github.com/FakeFiller/fake-filler-extension/pull/5">#5</ExternalLink>
+          #5
           ).
         </li>
         <li>Added an option to customize what attributes are used for matching.</li>

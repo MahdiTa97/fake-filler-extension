@@ -8,18 +8,15 @@ import ProfileModal from "src/options/components/custom-fields/ProfileModal";
 import { IProfile } from "src/types";
 
 type Props = {
-  isProEdition: boolean;
   profileIndex: number;
   profiles: IProfile[];
 };
 
 const ProfilesView: React.FC<Props> = (props) => {
-  const { isProEdition, profiles, profileIndex } = props;
-
+  const { profiles, profileIndex } = props;
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [profile, setProfile] = useState<IProfile | undefined>();
   const [actionType, setActionType] = useState<"create" | "edit" | undefined>();
-
   const history = useHistory();
   const dispatch = useDispatch();
 
@@ -30,44 +27,32 @@ const ProfilesView: React.FC<Props> = (props) => {
   }
 
   function newProfile(): void {
-    if (isProEdition) {
-      setProfile(undefined);
-      setActionType("create");
-      setModalIsOpen(true);
-    }
+    setProfile(undefined);
+    setActionType("create");
+    setModalIsOpen(true);
   }
 
   function handleEdit(): void {
-    if (isProEdition) {
-      setProfile(profiles[profileIndex]);
-      setActionType("edit");
-      setModalIsOpen(true);
-    }
+    setProfile(profiles[profileIndex]);
+    setActionType("edit");
+    setModalIsOpen(true);
   }
 
   function handleDelete(): void {
-    if (isProEdition) {
-      // eslint-disable-next-line no-alert
-      if (profileIndex >= 0 && window.confirm(GetMessage("profile_delete_confirm_message"))) {
-        dispatch(deleteProfile(profileIndex));
-        history.push("/custom-fields");
-      }
+    // eslint-disable-next-line no-alert
+    if (profileIndex >= 0 && window.confirm(GetMessage("profile_delete_confirm_message"))) {
+      dispatch(deleteProfile(profileIndex));
+      history.push("/custom-fields");
     }
   }
 
   function handleSave(formValues: IProfile): void {
-    if (isProEdition) {
-      if (actionType === "edit") {
-        dispatch(saveProfile(formValues, profileIndex));
-      } else {
-        dispatch(createProfile(formValues));
-      }
-      closeModal();
+    if (actionType === "edit") {
+      dispatch(saveProfile(formValues, profileIndex));
+    } else {
+      dispatch(createProfile(formValues));
     }
-  }
-
-  if (!isProEdition && profiles.length === 0) {
-    return <>{props.children}</>;
+    closeModal();
   }
 
   return (
@@ -86,35 +71,21 @@ const ProfilesView: React.FC<Props> = (props) => {
               </NavLink>
             ))}
           </nav>
-          {isProEdition && (
-            <>
-              <p />
-              <div className="text-center">
-                <button type="button" className="btn btn-sm btn-link" onClick={newProfile}>
-                  {GetMessage("profiles_create_button_label")}
-                </button>
-              </div>
-            </>
-          )}
+          <p />
+          <div className="text-center">
+            <button type="button" className="btn btn-sm btn-link" onClick={newProfile}>
+              {GetMessage("profiles_create_button_label")}
+            </button>
+          </div>
         </div>
         <div className="col-9">
           {profileIndex >= 0 && (
             <>
-              {!isProEdition && (
-                <div className="alert alert-warning">
-                  {GetMessage("profile_thisProfileDisabled")}{" "}
-                  <a className="alert-link" href="https://fakefiller.com/#pricing">
-                    {GetMessage("upgradeToFakeFillerPro")}
-                  </a>
-                </div>
-              )}
-              {isProEdition && (
-                <div className="float-right">
-                  <button type="button" className="btn btn-sm btn-link" onClick={handleEdit}>
-                    <img src="images/edit.svg" width="12" height="12" alt={GetMessage("edit")} />
-                  </button>
-                </div>
-              )}
+              <div className="float-right">
+                <button type="button" className="btn btn-sm btn-link" onClick={handleEdit}>
+                  <img src="images/edit.svg" width="12" height="12" alt={GetMessage("edit")} />
+                </button>
+              </div>
               <h3 className="h5">
                 {GetMessage("profile")}: {profiles[profileIndex].name}
               </h3>
@@ -123,10 +94,8 @@ const ProfilesView: React.FC<Props> = (props) => {
               </p>
             </>
           )}
-
           {props.children}
-
-          {isProEdition && profileIndex >= 0 && (
+          {profileIndex >= 0 && (
             <div className="text-center mt-5">
               <button type="button" onClick={handleDelete} className="btn btn-sm btn-outline-danger">
                 {GetMessage("profiles_delete_button_label")}
@@ -135,7 +104,6 @@ const ProfilesView: React.FC<Props> = (props) => {
           )}
         </div>
       </div>
-
       <ProfileModal isOpen={modalIsOpen} onClose={closeModal} onSave={handleSave} profile={profile} />
     </>
   );

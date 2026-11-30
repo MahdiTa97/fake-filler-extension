@@ -10,7 +10,6 @@ import {
   MultipleLinesToArray,
   SaveFakeFillerOptions,
 } from "src/common/helpers";
-import { saveOptionsToDb } from "src/common/firebase";
 import {
   IFakeFillerOptions,
   IAppState,
@@ -18,16 +17,7 @@ import {
   ICustomField,
   ICustomFieldForm,
   IProfile,
-  FirebaseUser,
-  FirebaseCustomClaims,
 } from "src/types";
-
-const SaveOptionsAndSync = (options: IFakeFillerOptions): void => {
-  SaveFakeFillerOptions(options);
-  saveOptionsToDb(options).then((updatedAt) => {
-    chrome.storage.local.set({ updatedAt });
-  });
-};
 
 export interface IFetchingOptionsAction {
   type: "FETCHING_OPTIONS";
@@ -47,26 +37,15 @@ export interface IReceivedKeyboardShortcutsAction {
   shortcuts: chrome.commands.Command[];
 }
 
-export interface IUpdateAuthStateAction {
-  type: "UPDATE_AUTH_STATE";
-  user: FirebaseUser;
-  claims: FirebaseCustomClaims;
-}
-
 export type MyActions =
   | IFetchingOptionsAction
   | IReceivedOptionsAction
   | IFetchingKeyboardShortcutsAction
-  | IReceivedKeyboardShortcutsAction
-  | IUpdateAuthStateAction;
+  | IReceivedKeyboardShortcutsAction;
 
 type MyThunkResult<R> = ThunkAction<Promise<R>, IAppState, unknown, MyActions>;
 type MyDefaultThunkResult = MyThunkResult<void>;
 export type MyThunkDispatch = ThunkDispatch<IAppState, unknown, MyActions>;
-
-export function updateAuthState(user: FirebaseUser, claims: FirebaseCustomClaims): MyActions {
-  return { type: "UPDATE_AUTH_STATE", user, claims };
-}
 
 export function getOptions(): MyDefaultThunkResult {
   return (dispatch) => {
@@ -120,7 +99,7 @@ export function saveOptions(options: IFakeFillerOptions, formValues?: IFakeFille
       return draft;
     });
 
-    SaveOptionsAndSync(updatedOptions);
+    SaveFakeFillerOptions(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -140,7 +119,7 @@ export function deleteCustomField(index: number, profileIndex: number): MyDefaul
       return draft;
     });
 
-    SaveOptionsAndSync(updatedOptions);
+    SaveFakeFillerOptions(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -160,7 +139,7 @@ export function saveSortedCustomFields(customFields: ICustomField[], profileInde
       return draft;
     });
 
-    SaveOptionsAndSync(updatedOptions);
+    SaveFakeFillerOptions(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -257,7 +236,7 @@ export function createCustomField(
       return draft;
     });
 
-    SaveOptionsAndSync(updatedOptions);
+    SaveFakeFillerOptions(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -284,7 +263,7 @@ export function saveCustomField(
       return draft;
     });
 
-    SaveOptionsAndSync(updatedOptions);
+    SaveFakeFillerOptions(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -313,7 +292,7 @@ export function deleteProfile(profileIndex: number): MyDefaultThunkResult {
       return draft;
     });
 
-    SaveOptionsAndSync(updatedOptions);
+    SaveFakeFillerOptions(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -338,7 +317,7 @@ export function createProfile(profile: IProfile): MyDefaultThunkResult {
       return draft;
     });
 
-    SaveOptionsAndSync(updatedOptions);
+    SaveFakeFillerOptions(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
@@ -355,7 +334,7 @@ export function saveProfile(profile: IProfile, profileIndex: number): MyDefaultT
       return draft;
     });
 
-    SaveOptionsAndSync(updatedOptions);
+    SaveFakeFillerOptions(updatedOptions);
     dispatch({ type: "RECEIVED_OPTIONS", options: updatedOptions });
     return Promise.resolve();
   };
