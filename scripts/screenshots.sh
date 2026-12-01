@@ -30,12 +30,22 @@ capture() {
   echo "$name -> $out"
 }
 
+# Render taller than the store frame and downscale, so a long page ends on a
+# natural boundary instead of slicing a card at the 800px edge.
+capture_scaled() {
+  local name="$1" url="$2" width="$3" height="$4" out="$5"
+  local raw="/tmp/opencode/${name// /}-raw.png"
+  capture "$name raw" "$url" "$width" "$height" "$raw"
+  python3 -c 'import sys; from PIL import Image; Image.open(sys.argv[1]).convert("RGB").resize((1280, 800), Image.LANCZOS).save(sys.argv[2], optimize=True)' "$raw" "$out"
+  echo "$name -> $out"
+}
+
 BASE="http://localhost:${PORT}"
 
 capture "overview dark" "$BASE/preview-options.html?theme=dark&lang=fa" 1280 800 store/screenshots/01-overview.png
 capture "profiles light" "$BASE/preview-options.html?theme=light&lang=fa#/profiles" 1280 800 store/screenshots/02-profiles.png
 capture "progress dark" "$BASE/preview-options.html?theme=dark&lang=fa#/progress" 1280 800 store/screenshots/03-progress.png
-capture "settings" "$BASE/preview-options.html?theme=dark&lang=fa#/settings" 1280 800 store/screenshots/04-settings.png
+capture_scaled "settings" "$BASE/preview-options.html?theme=dark&lang=fa#/settings" 1600 1000 store/screenshots/04-settings.png
 
 capture "popup raw" "$BASE/preview-popup.html?theme=dark&lang=fa" 360 460 /tmp/opencode/popup-raw.png
 python3 scripts/compose-popup.py /tmp/opencode/popup-raw.png store/screenshots/05-popup.png

@@ -213,6 +213,8 @@
   border-radius: var(--radius-sm);
   background: var(--input-bg);
   color: var(--text);
+  text-align: start;
+  direction: inherit;
   font-family: inherit;
   font-size: var(--text-body);
   line-height: 1.5;
@@ -426,6 +428,7 @@
 .ff-chips {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
   align-items: center;
   gap: var(--space-1);
   min-height: 38px;
@@ -453,6 +456,8 @@
     border: 0;
     background: transparent;
     color: var(--text);
+    text-align: start;
+    direction: inherit;
     font-family: inherit;
     font-size: var(--text-small);
 
