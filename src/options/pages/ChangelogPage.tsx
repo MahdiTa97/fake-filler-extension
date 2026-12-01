@@ -16,8 +16,12 @@ interface Release {
 
 const releases: Release[] = [
   {
-    version: "5.0.0",
+    version: "5.0.1",
     current: true,
+    fixed: ["changelog.v501.fixed1", "changelog.v501.fixed2"],
+  },
+  {
+    version: "5.0.0",
     added: [
       "changelog.v5.added1",
       "changelog.v5.added2",

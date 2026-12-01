@@ -41,7 +41,7 @@ export default function OverviewPage() {
   const showWelcome = stats.totals.fills === 0 && stats.counts.profiles === 0;
 
   return (
-    <div data-stats-version={statsVersion}>
+    <div className="ff-page" data-stats-version={statsVersion}>
       <PageHeader
         title={t("overview.title")}
         subtitle={t("overview.subtitle")}

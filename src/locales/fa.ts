@@ -398,6 +398,8 @@ const fa: Record<keyof typeof en, string> = {
   "changelog.v5.fixed2": "حلقهٔ فوکوس و ناوبری کامل با کیبورد",
   "changelog.v5.fixed3": "چیدمان راست‌به‌چپ متن‌های فارسی",
   "changelog.v5.removed1": "Bootstrap، react-bootstrap و jQuery از بستهٔ افزونه",
+  "changelog.v501.fixed1": "فاصلهٔ ردیف‌های تنظیمات، کارت‌های فیلد و بخش‌های صفحه اصلاح شد.",
+  "changelog.v501.fixed2": "تاریخ نسخه‌ها در صفحهٔ تغییرات هم‌خط با شمارهٔ نسخه شد.",
   "changelog.v43.added1": "آیکون و لوگوی تیره/سبز، هماهنگ با برند",
   "changelog.v43.added2": "اولین حالت تیره برای تنظیمات",
   "changelog.v43.changed1": "افزونه کاملاً مستقل شد: بدون حساب، همگام‌سازی ابری یا بررسی Pro",

@@ -91,7 +91,7 @@
 .ff-nav {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
   flex: 1;
 
   &__label {
@@ -261,6 +261,9 @@
   min-width: 0;
 
   &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
     width: 100%;
     max-width: var(--content-max);
     margin: 0 auto;
@@ -344,14 +347,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
   gap: var(--space-5);
-  margin-top: var(--space-5);
+  margin-top: 0;
   align-items: start;
 }
 
 .ff-steps {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -361,8 +364,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--border);
+  padding: 0;
 
   &:first-child {
     padding-top: 0;
@@ -442,6 +444,9 @@
 }
 
 .ff-activity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -450,13 +455,11 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    padding: var(--space-2) 0;
-    border-bottom: 1px solid var(--border);
+    padding: var(--space-1) 0;
     color: var(--text-muted);
     font-size: var(--text-small);
 
     &:last-child {
-      border-bottom: 0;
       padding-bottom: 0;
     }
   }

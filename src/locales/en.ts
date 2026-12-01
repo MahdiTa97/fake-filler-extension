@@ -398,6 +398,8 @@ const en = {
   "changelog.v5.fixed2": "Focus ring and full keyboard navigation",
   "changelog.v5.fixed3": "Right-to-left layout for Persian text",
   "changelog.v5.removed1": "Bootstrap, react-bootstrap and jQuery from the extension bundle",
+  "changelog.v501.fixed1": "Comfortable spacing between settings rows, field cards and page sections.",
+  "changelog.v501.fixed2": "Release dates in the changelog now sit on the same line as the version.",
   "changelog.v43.added1": "Dark green icon and logo matching the brand",
   "changelog.v43.added2": "First dark theme for settings",
   "changelog.v43.changed1": "The extension became fully independent: no account, cloud sync or Pro checks",

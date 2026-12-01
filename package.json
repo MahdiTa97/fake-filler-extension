@@ -1,6 +1,6 @@
 {
   "name": "fake-filler",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Fill web forms with realistic Persian data. Offline, no account, no telemetry.",
   "scripts": {
     "start": "npm run-script watch",
